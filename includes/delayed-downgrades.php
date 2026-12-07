@@ -258,6 +258,13 @@ function pmprorate_membership_expiration_text_downgrades( $expiration_text, $lev
 
 	// Show a downgrade notice for each pending downgrade.
 	foreach ( $downgrades as $downgrade ) {
+		// If the downgrade's subscription was cancelled, the downgrade will not be processed, so don't show it.
+		$downgrade_order        = MemberOrder::get_order( $downgrade->downgrade_order_id );
+		$downgrade_subscription = empty( $downgrade_order ) ? null : $downgrade_order->get_subscription();
+		if ( ! empty( $downgrade_subscription ) && 'active' !== $downgrade_subscription->get_status() ) {
+			continue;
+		}
+
 		// Get the downgrade text.
 		$downgrade_text = $downgrade->get_downgrade_text();
 		if ( ! empty( $downgrade_text ) ) {
