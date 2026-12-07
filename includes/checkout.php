@@ -302,6 +302,9 @@ function pmprorate_pmpro_checkout_level( $level ) {
 			(a) What they should pay for new level = $level->billing_amount * $per_left.
 			(b) Their credit for cancelling early = $prev_order->subtotal * $per_left.
 			What they need to pay = (a) - (b)
+
+			If the most recent payment was refunded, the credit is 0, so they pay (a) only.
+			They are not charged for the part of the refunded period they already used.
 		*/
 		$remaining_cost_for_new_level = $level->billing_amount * $per_left;
 		$level->initial_payment = min( $level->initial_payment, round( $remaining_cost_for_new_level - $credit, 2 ) );
