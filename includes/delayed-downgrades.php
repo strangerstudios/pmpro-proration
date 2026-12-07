@@ -414,7 +414,7 @@ function pmprorate_membership_pre_membership_expiry( $user_id, $level_id ) {
 		$downgrade_processed = $downgrade->process();
 	}
 
-	// Now that their level is downgraded, it should not be expired, but we still want to skip the expiration email.
+	// If a downgrade was processed, the level is no longer expiring, so skip the expiration email.
 	if ( $downgrade_processed ) {
 		add_action( 'pmpro_send_expiration_email', 'pmprorate_send_expiration_email' );
 	}
