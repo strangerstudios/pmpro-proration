@@ -3,7 +3,7 @@ Contributors: strangerstudios
 Tags: pmpro, paid memberships pro, members, memberships, prorated, prorate, proration, upgrade, downgrade
 Requires at least: 3.0
 Tested up to: 7.1
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 
 Simple proration for membership upgrades and downgrades to maintain a member's payment date and adjust initial payment at membership checkout.
 
@@ -23,6 +23,11 @@ For sites that are using PMPro v3.0+, prorated amounts are calculated based on t
 1. Activate the plugin through the 'Plugins' menu in WordPress.
 
 == Changelog ==
+= 1.0.7 - 2026-12-08 =
+* BUG FIX: Fixed the old level ID passed to the `pmpro_have_same_payment_period` filter being empty on PMPro v3.0 and later. #46 (@dparker1005)
+* BUG FIX: Members whose most recent payment was refunded no longer receive proration credit for it when changing levels. #47 (@dparker1005)
+* BUG FIX: Fixed members being able to keep a downgraded level for free by cancelling after scheduling a delayed downgrade. Also fixed more than one pending downgrade being processed for the same level. #48 (@dparker1005)
+
 = 1.0.6 - 2026-11-18 =
 * BUG FIX: Proration is now skipped when the member's current subscription has no next payment date or it is in the past, which could charge $0 and start the new subscription on a past date. #42 (@dparker1005)
 

@@ -434,7 +434,7 @@ class PMProrate_Downgrade {
 	 * Check if the subscription for this downgrade's order is no longer active (ex. the member cancelled).
 	 * If so, the downgrade will not be processed at expiration.
 	 *
-	 * @since TBD
+	 * @since 1.0.7
 	 *
 	 * @return bool True if the downgrade's order has a subscription that is not active.
 	 */
