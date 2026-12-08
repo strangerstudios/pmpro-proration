@@ -278,7 +278,8 @@ function pmprorate_pmpro_checkout_level( $level ) {
 	$per_left   = max( 1 - $per_passed, 0 );
 
 	// Get the credit for the remaining time on the old level.
-	$credit = $prev_order->subtotal * $per_left;
+	// If the most recent payment was refunded, the member has not paid for this period, so there is no credit.
+	$credit = ( 'refunded' === $prev_order->status ) ? 0 : $prev_order->subtotal * $per_left;
 
 	// If changing to a level with a different payment period, keep the "next payment date" the same.
 	if ( pmprorate_have_same_payment_period( $clevel, $level ) ) {
@@ -301,6 +302,9 @@ function pmprorate_pmpro_checkout_level( $level ) {
 			(a) What they should pay for new level = $level->billing_amount * $per_left.
 			(b) Their credit for cancelling early = $prev_order->subtotal * $per_left.
 			What they need to pay = (a) - (b)
+
+			If the most recent payment was refunded, the credit is 0, so they pay (a) only.
+			They are not charged for the part of the refunded period they already used.
 		*/
 		$remaining_cost_for_new_level = $level->billing_amount * $per_left;
 		$level->initial_payment = min( $level->initial_payment, round( $remaining_cost_for_new_level - $credit, 2 ) );
