@@ -431,6 +431,20 @@ class PMProrate_Downgrade {
 	}
 
 	/**
+	 * Check if the subscription for this downgrade's order is no longer active (ex. the member cancelled).
+	 * If so, the downgrade will not be processed at expiration.
+	 *
+	 * @since TBD
+	 *
+	 * @return bool True if the downgrade's order has a subscription that is not active.
+	 */
+	public function is_subscription_inactive() {
+		$order        = MemberOrder::get_order( $this->downgrade_order_id );
+		$subscription = empty( $order ) ? null : $order->get_subscription();
+		return ! empty( $subscription ) && 'active' !== $subscription->get_status();
+	}
+
+	/**
 	 * Get downgrade text to show to the user.
 	 *
 	 * @since 1.0

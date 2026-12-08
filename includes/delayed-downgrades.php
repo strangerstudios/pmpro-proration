@@ -259,9 +259,7 @@ function pmprorate_membership_expiration_text_downgrades( $expiration_text, $lev
 	// Show a downgrade notice for each pending downgrade.
 	foreach ( $downgrades as $downgrade ) {
 		// If the downgrade's subscription was cancelled, the downgrade will not be processed, so don't show it.
-		$downgrade_order        = MemberOrder::get_order( $downgrade->downgrade_order_id );
-		$downgrade_subscription = empty( $downgrade_order ) ? null : $downgrade_order->get_subscription();
-		if ( ! empty( $downgrade_subscription ) && 'active' !== $downgrade_subscription->get_status() ) {
+		if ( $downgrade->is_subscription_inactive() ) {
 			continue;
 		}
 
@@ -404,9 +402,7 @@ function pmprorate_membership_pre_membership_expiry( $user_id, $level_id ) {
 
 		// If the downgrade's subscription was cancelled (ex. the member cancelled from the Cancel page), don't give them the new level.
 		// Leave the downgrade pending so that it is marked as lost_original_level when the old level expires.
-		$downgrade_order        = MemberOrder::get_order( $downgrade->downgrade_order_id );
-		$downgrade_subscription = empty( $downgrade_order ) ? null : $downgrade_order->get_subscription();
-		if ( ! empty( $downgrade_subscription ) && 'active' !== $downgrade_subscription->get_status() ) {
+		if ( $downgrade->is_subscription_inactive() ) {
 			continue;
 		}
 
