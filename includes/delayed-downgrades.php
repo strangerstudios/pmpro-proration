@@ -258,6 +258,11 @@ function pmprorate_membership_expiration_text_downgrades( $expiration_text, $lev
 
 	// Show a downgrade notice for each pending downgrade.
 	foreach ( $downgrades as $downgrade ) {
+		// If the downgrade's subscription was cancelled, the downgrade will not be processed, so don't show it.
+		if ( $downgrade->is_subscription_inactive() ) {
+			continue;
+		}
+
 		// Get the downgrade text.
 		$downgrade_text = $downgrade->get_downgrade_text();
 		if ( ! empty( $downgrade_text ) ) {
@@ -395,12 +400,20 @@ function pmprorate_membership_pre_membership_expiry( $user_id, $level_id ) {
 			continue;
 		}
 
+		// If the downgrade's subscription was cancelled (ex. the member cancelled from the Cancel page), don't give them the new level.
+		// Leave the downgrade pending so that it is marked as lost_original_level when the old level expires.
+		if ( $downgrade->is_subscription_inactive() ) {
+			continue;
+		}
+
 		// Process the downgrade.
 		$downgrade_processed = $downgrade->process();
 	}
 
-	// Now that their level is downgraded, it should not be expired, but we still want to skip the expiration email.
-	add_action( 'pmpro_send_expiration_email', 'pmprorate_send_expiration_email' );
+	// If a downgrade was processed, the level is no longer expiring, so skip the expiration email.
+	if ( $downgrade_processed ) {
+		add_action( 'pmpro_send_expiration_email', 'pmprorate_send_expiration_email' );
+	}
 }
 
 /**
