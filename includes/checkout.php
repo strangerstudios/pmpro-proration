@@ -46,8 +46,9 @@ function pmprorate_isDowngrade( $old, $new ) {
 	// Check if the user is purchasing a recurring membership or a "lifetime" membership.
 	if ( empty( $new->billing_amount ) || empty( $new->cycle_number ) ) {
 		// Buying a "lifetime" membership.
-		// Downgrading if the initial payment for that membership is less than the current subscription billing amount.
-		$r = $new->initial_payment < $current_subscription[0]->get_billing_amount();
+		// Downgrading only if that membership is free. The delayed downgrade flow charges $0 now and there are no later
+		// payments for a "lifetime" membership, so a paid one would never be charged for.
+		$r = empty( (float) $new->initial_payment );
 	} else {
 		// Buying a recurring membership.
 		// Downgrading if the cost per day of the new membership is less than the cost per day of the old subscription.
