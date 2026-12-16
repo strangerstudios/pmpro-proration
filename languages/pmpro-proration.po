@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: Paid Memberships Pro <info@paidmembershipspro.com>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-08T15:36:51+00:00\n"
-"Project-Id-Version: Paid Memberships Pro - Proration Add On 1.0.7\n"
+"POT-Creation-Date: 2026-12-16T15:02:14+00:00\n"
+"Project-Id-Version: Paid Memberships Pro - Proration Add On 1.0.8\n"
 "Report-Msgid-Bugs-To: info@paidmembershipspro.com\n"
 "X-Domain: pmpro-proration\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -45,6 +45,7 @@ msgstr ""
 #: includes/checkout.php:418
 #: includes/checkout.php:431
 #: includes/checkout.php:435
+#: includes/checkout.php:436
 #, php-format
 msgid "The %s code has been applied to your order."
 msgstr ""
